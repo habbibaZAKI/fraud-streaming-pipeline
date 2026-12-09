@@ -1,0 +1,128 @@
+{
+  "best_model": "Gradient-Boosted Trees",
+  "best_model_path": "models/fraud_pipeline_best",
+  "all_model_paths": {
+    "Logistic Regression": "models/fraud_pipeline_logistic_regression",
+    "Random Forest": "models/fraud_pipeline_random_forest",
+    "Gradient-Boosted Trees": "models/fraud_pipeline_gradient_boosted_trees"
+  },
+  "input_columns": [
+    "transaction_id",
+    "customer_id",
+    "merchant_id",
+    "timestamp",
+    "amount",
+    "merchant_category",
+    "channel",
+    "device_type",
+    "merchant_country",
+    "account_age_days",
+    "customer_age",
+    "is_new_device",
+    "txn_count_24h",
+    "failed_attempts_1h",
+    "avg_amount_30d",
+    "distance_from_home_km",
+    "is_fraud"
+  ],
+  "label": "is_fraud",
+  "feature_columns": [
+    "log_amount",
+    "avg_amount_30d",
+    "amount_to_avg_ratio",
+    "log_distance",
+    "account_age_days",
+    "customer_age",
+    "txn_count_24h",
+    "failed_attempts_1h",
+    "is_new_device",
+    "hour",
+    "day_of_week",
+    "is_weekend",
+    "is_night",
+    "is_foreign",
+    "is_remote_channel",
+    "is_new_account",
+    "avg_amount_missing",
+    "distance_missing",
+    "merchant_category_electronics",
+    "merchant_category_entertainment",
+    "merchant_category_fuel",
+    "merchant_category_grocery",
+    "merchant_category_health",
+    "merchant_category_online_retail",
+    "merchant_category_restaurant",
+    "merchant_category_travel",
+    "channel_atm",
+    "channel_mobile_app",
+    "channel_online",
+    "channel_pos",
+    "device_type_desktop",
+    "device_type_mobile",
+    "device_type_terminal",
+    "device_type_unknown"
+  ],
+  "training_medians": {
+    "avg_amount_30d": 33.1,
+    "distance_from_home_km": 13.6
+  },
+  "category_values": {
+    "merchant_category": [
+      "electronics",
+      "entertainment",
+      "fuel",
+      "grocery",
+      "health",
+      "online_retail",
+      "restaurant",
+      "travel"
+    ],
+    "channel": [
+      "atm",
+      "mobile_app",
+      "online",
+      "pos"
+    ],
+    "device_type": [
+      "desktop",
+      "mobile",
+      "terminal",
+      "unknown"
+    ]
+  },
+  "fraud_class_weight": 49.06103074141049,
+  "decision_threshold": 0.5,
+  "train_rows": 2879110,
+  "train_fraction": 0.1,
+  "seed": 42,
+  "spark_version": "4.0.5",
+  "test_metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.85688,
+      "precision": 0.10598,
+      "recall": 0.82797,
+      "f1": 0.18791,
+      "roc_auc": 0.91858,
+      "pr_auc": 0.38469,
+      "train_time_s": 30.92719
+    },
+    "Random Forest": {
+      "accuracy": 0.85995,
+      "precision": 0.10551,
+      "recall": 0.80282,
+      "f1": 0.18651,
+      "roc_auc": 0.90662,
+      "pr_auc": 0.32535,
+      "train_time_s": 136.46995
+    },
+    "Gradient-Boosted Trees": {
+      "accuracy": 0.8709,
+      "precision": 0.11493,
+      "recall": 0.81416,
+      "f1": 0.20142,
+      "roc_auc": 0.91951,
+      "pr_auc": 0.39682,
+      "train_time_s": 284.78181
+    }
+  }
+}
