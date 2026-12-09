@@ -27,8 +27,10 @@ st.markdown("""
 <style>
   .block-container {padding-top: 1.2rem; padding-bottom: 1rem;}
   div[data-testid="stMetric"] {background: #F5F7FA; border: 1px solid #E3E8EF; border-radius: 10px; padding: 10px 14px;}
-  div[data-testid="stMetricLabel"] p {font-size: 0.82rem; color: #4A5568;}
-  div[data-testid="stMetricValue"] {font-size: 1.65rem;}
+  div[data-testid="stMetricLabel"] p {font-size: 0.82rem; color: #4A5568 !important;}
+  div[data-testid="stMetricValue"] {font-size: 1.65rem; color: #1F2937 !important;}
+  .insight, .insight * {color: #1F2937 !important;}
+  .insight span.a {color: #1F3A5F !important;}
   .insight {border-left: 5px solid #1F3A5F; background: #F5F7FA; border-radius: 6px; padding: 9px 12px; margin-bottom: 8px;}
   .insight.alert {border-left-color: #D64545; background: #FDF1F1;}
   .insight.warn {border-left-color: #E8A33D; background: #FFF8EC;}
