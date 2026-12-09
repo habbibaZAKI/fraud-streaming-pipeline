@@ -29,8 +29,12 @@ flowchart LR
 
 **Requirements:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/Mac) or Docker Engine (Linux), about 6 GB free RAM.
 
+**Windows: just double-click `start_demo.bat`.** It starts Docker Desktop if needed, builds and launches all
+containers, waits for the dashboard and opens it in your browser. Double-click `stop_demo.bat` to stop.
+
+Mac / Linux: `./start_demo.sh`. Or manually:
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/habbibaZAKI/fraud-streaming-pipeline
 cd fraud-streaming-pipeline
 docker compose up --build
 ```
@@ -103,6 +107,8 @@ Auto-refreshes every 3 s (configurable) and shows:
 
 ## Project structure
 ```
+├── start_demo.bat / stop_demo.bat   # one-click start / stop (Windows)
+├── start_demo.sh               # one-command start (Mac / Linux)
 ├── docker-compose.yml          # Kafka, Kafka UI, MongoDB, Mongo Express, producer, Spark job, dashboard
 ├── models/
 │   ├── fraud_pipeline_best/    # Phase 1 Spark PipelineModel (GBT)

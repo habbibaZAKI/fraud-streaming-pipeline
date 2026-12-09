@@ -2,9 +2,9 @@
 
 ## Before the demo (10 min earlier)
 1. Open Docker Desktop and wait until it says *Engine running*.
-2. In the project folder: `docker compose up --build -d`
-3. Wait about 1 minute, then open http://localhost:8501. Numbers should be moving.
-4. Open these tabs too: Kafka UI (http://localhost:8080) and Mongo Express (http://localhost:8081).
+2. Double-click **`start_demo.bat`** in the project folder. It starts everything and opens the dashboard,
+   Kafka UI and Mongo Express in your browser. The window keeps showing the live Spark micro-batches (step 5 below).
+3. Wait about 1 minute until the dashboard numbers are moving.
 5. Open the code in VS Code: `producer/producer.py`, `spark_streaming/stream_job.py`, `dashboard/app.py`.
 
 ## The demo, step by step
