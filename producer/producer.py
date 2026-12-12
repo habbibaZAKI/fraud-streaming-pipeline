@@ -51,7 +51,8 @@ def main():
     ensure_topic(admin)
 
     producer = Producer({"bootstrap.servers": BOOTSTRAP, "linger.ms": 50, "acks": "1"})
-    gen = TransactionGenerator(seed=SEED)
+    # IDs start from the current time in ms -> unique across restarts (MongoDB _id = transaction_id)
+    gen = TransactionGenerator(seed=SEED, start_id=int(time.time() * 1000))
 
     sim_time = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None)
     started = time.time()
